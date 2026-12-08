@@ -30,7 +30,8 @@ void setup() {
 
     // starte den Sender
     IrSender.begin(senderPin);
-    Serial.println("sende ein beliebiges Zeichen, um das Infrarot Signal zu senden.");
+    Serial.println(
+        "sende ein beliebiges Zeichen, um das Infrarot Signal zu senden.");
 }
 
 void loop() {

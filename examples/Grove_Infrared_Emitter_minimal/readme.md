@@ -12,8 +12,8 @@ Auf Tastendruck am Computer wird ein Fernbedienungs-Signal gesendet.
 
 - öffne den Seriellen Monitor
 - stelle die Geschwindigkeit auf 115200 ein
-- sende ein beliebiges Zeichen - dann wird das Infrarot Signal gesendet
+- schicke ein beliebiges Zeichen mit dem Serial Monitor - dann wird das Infrarot Signal gesendet
 
-Das Beispiel sendet den Code für *Power* eines Sony DVD Players. Passe ihn für dein Gerät an:
+Das Beispiel sendet den Code für _Power_ eines Sony DVD Players. Passe ihn für dein Gerät an:
 die Werte deiner Fernbedienung zeigt dir der
 [Infrarot Empfänger](/part/mks-SeeedStudio-Grove_Infrared_Receiver/).
