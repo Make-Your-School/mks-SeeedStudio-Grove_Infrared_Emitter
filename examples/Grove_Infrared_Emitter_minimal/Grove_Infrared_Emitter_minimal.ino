@@ -1,24 +1,20 @@
 // minimal Beispiel um ein Infrarot Signal zu senden.
 // für eine Anleitung schaue in die readme.md Datei.
 
-// basiert auf: send.ino, Beispiel der Library IRLib2
+// basiert auf: SimpleSender, Beispiel der Library IRremote
 
-// zuerst die Grundlage zum Senden einbinden
-#include <IRLibSendBase.h>
-// dann nur die Protokolle, die du wirklich verwendest.
-// das Protokoll mit der kleinsten Nummer muss zuerst kommen.
-#include <IRLib_P01_NEC.h>
-#include <IRLib_P02_Sony.h>
-// nach allen Protokollen kommt diese Zeile
-#include <IRLibCombo.h>
+#include <IRremote.hpp>
 
-// der Befehl, der gesendet wird: Sony DVD Player Ein/Aus
-const unsigned long sendeCode = 0xa8bca;
-// Länge des Befehls in Bit
-const int sendeLaenge = 20;
+// Pin, an dem der Infrarot Sender angeschlossen ist
+const int senderPin = 3;
 
-// der Sender - die Library nutzt beim UNO immer Pin 3
-IRsend irSender;
+// das Signal, das gesendet wird: Sony DVD Player Ein/Aus
+const uint16_t adresse = 0xA7A;
+const uint8_t befehl = 0x15;
+// Länge des Signals in Bit
+const uint8_t anzahlBits = 20;
+// Sony Geräte erwarten das Signal mehrmals hintereinander
+const int wiederholungen = 2;
 
 void setup() {
     delay(500);
@@ -32,17 +28,19 @@ void setup() {
     delay(500);
     Serial.println("Grove_Infrared_Emitter_minimal.ino");
 
+    // starte den Sender
+    IrSender.begin(senderPin);
     Serial.println("sende ein beliebiges Zeichen, um das Infrarot Signal zu senden.");
 }
 
 void loop() {
     // Serial.read liefert -1, wenn nichts vom Computer angekommen ist
     if (Serial.read() != -1) {
-        // sende den Befehl im Sony Format.
+        // sende das Signal im Sony Format.
         // du könntest auch senden, wenn ein Taster gedrückt wird.
-        irSender.send(SONY, sendeCode, sendeLaenge);
-        // Beispiel für einen NEC Fernseher Ein/Aus:
-        // irSender.send(NEC, 0x61a0f00f, 0);
+        IrSender.sendSony(adresse, befehl, wiederholungen, anzahlBits);
+        // Beispiel für einen Fernseher mit NEC Format, Ein/Aus:
+        // IrSender.sendNEC(0x586, 0x0F, 0);
         Serial.println("Signal gesendet.");
     }
 }

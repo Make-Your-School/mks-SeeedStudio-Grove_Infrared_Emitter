@@ -5,7 +5,7 @@
 Auf Tastendruck am Computer wird ein Fernbedienungs-Signal gesendet.
 
 - schließe den Infrarot Sender an Pin D3 auf dem Grove Shield an
-- installiere die Library `IRLib2`
+- installiere die Library `IRremote` mit dem Library-Manager
 - lade den Beispiel-Code auf den Arduino
 
 ## Serieller Monitor
@@ -14,4 +14,6 @@ Auf Tastendruck am Computer wird ein Fernbedienungs-Signal gesendet.
 - stelle die Geschwindigkeit auf 115200 ein
 - sende ein beliebiges Zeichen - dann wird das Infrarot Signal gesendet
 
-Das Beispiel sendet den Code für *Power* eines Sony DVD Players. Passe ihn für dein Gerät an.
+Das Beispiel sendet den Code für *Power* eines Sony DVD Players. Passe ihn für dein Gerät an:
+die Werte deiner Fernbedienung zeigt dir der
+[Infrarot Empfänger](/part/mks-SeeedStudio-Grove_Infrared_Receiver/).
