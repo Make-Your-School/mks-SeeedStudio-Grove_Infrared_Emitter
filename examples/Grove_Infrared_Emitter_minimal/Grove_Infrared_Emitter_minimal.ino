@@ -1,3 +1,5 @@
+// minimal Beispiel um ein Infrarot Signal zu senden.
+// für eine Anleitung schaue in die readme.md Datei.
 
 /* send.ino Example sketch for IRLib2
  *  Illustrates how to send a code.
