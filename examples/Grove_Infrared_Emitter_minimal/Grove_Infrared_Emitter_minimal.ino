@@ -1,24 +1,20 @@
 // minimal Beispiel um ein Infrarot Signal zu senden.
 // für eine Anleitung schaue in die readme.md Datei.
 
-/* send.ino Example sketch for IRLib2
- *  Illustrates how to send a code.
- */
+// basiert auf: send.ino, Beispiel der Library IRLib2
 
-// First include the send base
+// zuerst die Grundlage zum Senden einbinden
 #include <IRLibSendBase.h>
 
-// Now include only the protocols you wish to actually use.
-// The lowest numbered protocol should be first but remainder
-// can be any order.
+// dann nur die Protokolle, die du wirklich verwendest.
+// das Protokoll mit der kleinsten Nummer muss zuerst kommen.
 #include <IRLib_P01_NEC.h>
 #include <IRLib_P02_Sony.h>
 
-// After all protocols, include this
+// nach allen Protokollen kommt diese Zeile
 #include <IRLibCombo.h>
-// All of the above automatically creates a universal sending
-// class called "IRsend" containing only the protocols you want.
-// Now declare an instance of that sender.
+// damit entsteht die Klasse "IRsend" mit genau diesen Protokollen.
+// hier wird ein Sender davon angelegt.
 
 IRsend mySender;
 
@@ -27,24 +23,21 @@ IRsend mySender;
 void setup() {
     Serial.begin(115200);
     delay(2000);
-    // delay for Leonardo
+    // warte auf die Serielle Verbindung (wichtig beim Leonardo)
     while (!Serial)
         ;
-    Serial.println(
-        F("Every time you press a key is a serial monitor we will send."));
+    Serial.println(F("Every time you press a key is a serial monitor we will send."));
 }
 
 void loop() {
     if (Serial.read() != -1) {
-        // send a code every time a character is received from the
-        //  serial port. You could modify this sketch to send when you
-        //  push a button connected to an digital input pin.
-        // Substitute values and protocols in the following statement
-        //  for device you have available.
-        // Sony DVD power A8BCA, 20 bits
+        // sende jedes Mal, wenn ein Zeichen vom Computer ankommt.
+        // du könntest auch senden, wenn ein Taster gedrückt wird.
+        // passe Protokoll und Wert an dein Gerät an.
+        // Sony DVD Ein/Aus: 0xa8bca mit 20 bit
         mySender.send(SONY, 0xa8bca, 20);
-        // mySender.send(NEC,0x61a0f00f,0);//NEC TV power button=0x61a0f00f
+        // NEC Fernseher Ein/Aus:
+        // mySender.send(NEC,0x61a0f00f,0);
         Serial.println(F("Sent signal."));
     }
 }
-
