@@ -25,7 +25,7 @@ IRsend mySender;
 #define IR_SEND_PWM_PIN D3
 
 void setup() {
-    Serial.begin(9600);
+    Serial.begin(115200);
     delay(2000);
     while (!Serial)
         ; // delay for Leonardo

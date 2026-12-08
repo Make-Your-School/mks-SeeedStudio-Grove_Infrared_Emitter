@@ -9,7 +9,7 @@ Auf Tastendruck am Computer wird ein Fernbedienungs-Signal gesendet.
 ## Serieller Monitor
 
 - öffne den Seriellen Monitor
-- stelle die Geschwindigkeit auf 9600 ein
+- stelle die Geschwindigkeit auf 115200 ein
 - sende ein beliebiges Zeichen - dann wird das Infrarot Signal gesendet
 
 Das Beispiel sendet den Code für *Power* eines Sony DVD Players. Passe ihn für dein Gerät an.
