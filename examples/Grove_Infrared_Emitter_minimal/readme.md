@@ -1,5 +1,7 @@
 # Infrarot Sender
 
+> **Hinweis:** dieses Beispiel wurde noch nicht mit dem Infrarot Sender getestet.
+
 Auf Tastendruck am Computer wird ein Fernbedienungs-Signal gesendet.
 
 - schließe den Infrarot Sender an Pin D3 auf dem Grove Shield an
