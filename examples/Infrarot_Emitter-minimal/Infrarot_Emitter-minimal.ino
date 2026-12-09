@@ -26,7 +26,7 @@ void setup() {
         1;
     }
     delay(500);
-    Serial.println("Grove_Infrared_Emitter_minimal.ino");
+    Serial.println("Infrarot_Emitter-minimal.ino");
 
     // starte den Sender
     IrSender.begin(senderPin);
