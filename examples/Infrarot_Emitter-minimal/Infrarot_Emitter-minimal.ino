@@ -1,5 +1,6 @@
 // minimal Beispiel um ein Infrarot Signal zu senden.
 // für eine Anleitung schaue in die readme.md Datei.
+// Bauteil: mks-SeeedStudio-Grove_Infrared_Emitter
 
 // basiert auf: SimpleSender, Beispiel der Library IRremote
 
